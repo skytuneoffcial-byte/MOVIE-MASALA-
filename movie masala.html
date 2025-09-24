@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Movie Site</title>
+    
+    <!-- CSS STYLES EMBEDDED -->
+    <style>
+        /* General Body & Theme */
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            margin: 0;
+            background-color: #121212;
+            color: #e0e0e0;
+            line-height: 1.6;
+        }
+
+        /* Reusable Container */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* Header & Footer */
+        header {
+            background-color: #1f1f1f;
+            padding: 15px 30px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.5);
+            text-align: center;
+        }
+
+        header a {
+            text-decoration: none;
+        }
+        
+        header h1 {
+            margin: 0;
+            font-size: 2.5rem;
+            color: #fca311;
+            font-weight: 700;
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            margin-top: 40px;
+            background-color: #1f1f1f;
+            color: #666;
+        }
+
+        /* Buttons */
+        .btn {
+            display: inline-block;
+            padding: 12px 28px;
+            border: none;
+            border-radius: 8px;
+            background-color: #fca311;
+            color: #121212;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            text-decoration: none;
+            transition: background-color 0.3s ease, transform 0.2s ease;
+        }
+
+        .btn:hover {
+            background-color: #ffbf47;
+            transform: translateY(-2px);
+        }
+        
+        .btn-logout {
+             background-color:#d9534f;
+             color: #fff;
+        }
+        .btn-logout:hover {
+            background-color: #c9302c;
+        }
+
+        /* Forms (for admin.html) */
+        .form-container {
+            background-color: #1e1e1e;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+            max-width: 600px;
+            margin: 40px auto;
+        }
+
+        .form-container h2 {
+            text-align: center;
+            margin-bottom: 25px;
+            color: #fca311;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: #ccc;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            background-color: #333;
+            border: 1px solid #444;
+            border-radius: 6px;
+            color: #e0e0e0;
+            font-size: 1rem;
+            box-sizing: border-box;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #fca311;
+        }
+        
+        /* Links Adder Section in Admin */
+        .links-adder {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            align-items: center;
+        }
+        .links-adder input {
+            flex-grow: 1;
+        }
+
+        /* Landing Section (index.html) */
+        #landing-page {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 70vh;
+        }
+        
+        #movie-list-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            gap: 25px;
+            padding-top: 20px;
+        }
+
+        .movie-card {
+            background-color: #1e1e1e;
+            border-radius: 12px;
+            overflow: hidden;
+            text-decoration: none;
+            color: #e0e0e0;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            cursor: pointer;
+        }
+
+        .movie-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 20px rgba(0,0,0,0.5);
+        }
+
+        .movie-card img {
+            width: 100%;
+            height: 330px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .movie-card-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+            padding: 15px;
+            margin: 0;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        /* Movie Detail (movie.html) */
+        #movie-detail-page-content {
+            display: flex;
+            gap: 40px;
+            align-items: flex-start;
+        }
+
+        #movie-detail-page-content img {
+            max-width: 300px;
+            width: 100%;
+            border-radius: 12px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.7);
+        }
+
+        .movie-info h1 {
+            font-size: 3rem;
+            margin-top: 0;
+            margin-bottom: 15px;
+            color: #fff;
+        }
+
+        .meta-info {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px 20px;
+            margin-bottom: 20px;
+            font-size: 0.95rem;
+            color: #aaa;
+        }
+
+        .meta-info span {
+            background-color: #2a2a2a;
+            padding: 5px 12px;
+            border-radius: 20px;
+        }
+
+        .meta-info .rating {
+            color: #fca311;
+            font-weight: bold;
+        }
+
+        .description {
+            margin-bottom: 30px;
+            color: #ccc;
+        }
+
+        .download-links h3 {
+            font-size: 1.5rem;
+            border-bottom: 2px solid #fca311;
+            padding-bottom: 5px;
+            margin-bottom: 20px;
+        }
+
+        .download-links div {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        /* Loader */
+        .loader {
+            border: 5px solid #333;
+            border-top: 5px solid #fca311;
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            animation: spin 1s linear infinite;
+            margin: 50px auto;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* Utility Classes */
+        .hidden {
+            display: none !important;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            #movie-detail-page-content {
+                flex-direction: column;
+                align-items: center;
+                text-align: center;
+            }
+            
+            .movie-info h1 {
+                font-size: 2.2rem;
+            }
+
+            .meta-info {
+                justify-content: center;
+            }
+
+            .download-links div {
+                justify-content: center;
+            }
+        }
+
+        @media (max-width: 480px) {
+            #movie-list-grid {
+                grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+                gap: 15px;
+            }
+            .movie-card img {
+                height: 220px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <a href="#"><h1>Movie Site</h1></a>
+    </header>
+
+    <main class="container">
+        
+        <!-- PAGE 1: Landing Page -->
+        <section id="landing-page" class="page">
+            <button id="view-site-btn" class="btn">View Full Site</button>
+        </section>
+
+        <!-- PAGE 2: Movie List Page -->
+        <section id="movie-list-page" class="page hidden">
+            <div class="loader" id="list-loader"></div>
+            <div id="movie-list-grid"></div>
+            <p id="no-movies-msg" class="hidden" style="text-align: center;">No movies have been added yet.</p>
+        </section>
+
+        <!-- PAGE 3: Movie Detail Page -->
+        <section id="movie-detail-page" class="page hidden">
+            <button id="back-to-list-btn" class="btn" style="margin-bottom: 20px;">&larr; Back to List</button>
+            <div class="loader" id="detail-loader"></div>
+            <div id="movie-detail-page-content"></div>
+        </section>
+        
+        <!-- PAGE 4: Admin Login Page -->
+        <section id="admin-login-page" class="page hidden">
+             <div class="form-container">
+                <h2>Admin Login</h2>
+                <form id="login-form">
+                    <div class="form-group">
+                        <label for="email">Email</label>
+                        <input type="email" id="email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="password">Password</label>
+                        <input type="password" id="password" required>
+                    </div>
+                    <button type="submit" class="btn">Login</button>
+                    <p id="login-error" style="color: red; margin-top: 10px;"></p>
+                </form>
+            </div>
+        </section>
+
+        <!-- PAGE 5: Admin Dashboard Page -->
+        <section id="admin-dashboard-page" class="page hidden">
+             <button id="logout-btn" class="btn btn-logout" style="float:right;">Logout</button>
+            <div class="form-container" style="max-width: 800px; margin-top: 20px;">
+                <h2>Add New Movie</h2>
+                <form id="add-movie-form">
+                    <div class="form-group"><label for="title">Movie Title</label><input type="text" id="title" required></div>
+                    <div class="form-group"><label for="description">Description</label><textarea id="description" rows="4" required></textarea></div>
+                    <div class="form-group"><label for="posterUrl">Poster Image URL</label><input type="url" id="posterUrl" required></div>
+                    <div class="form-group"><label for="genre">Genre (e.g., Action, Sci-Fi)</label><input type="text" id="genre" required></div>
+                    <div class="form-group"><label for="year">Year</label><input type="number" id="year" required></div>
+                    <div class="form-group"><label for="rating">IMDb Rating (e.g., 8.5)</label><input type="text" id="rating" required></div>
+                    <hr style="border-color: #444; margin: 30px 0;">
+                    <h3>Download Links</h3>
+                    <div id="links-container"></div>
+                    <div class="links-adder">
+                        <input type="text" id="link-quality" placeholder="Quality (e.g., 720p)">
+                        <input type="url" id="link-url" placeholder="ShrinkMe URL">
+                        <button type="button" id="add-link-btn" class="btn">Add</button>
+                    </div>
+                    <button type="submit" class="btn">Submit Movie</button>
+                    <p id="submit-success" style="color: lightgreen; margin-top: 10px;"></p>
+                </form>
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>&copy; 2025 Movie Site. All rights reserved.</p>
+    </footer>
+
+    <!-- JAVASCRIPT LOGIC -->
+    <script type="module">
+        // Import Firebase functions
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/9.15.0/firebase-app.js";
+        import { getAuth, signInWithEmailAndPassword, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/9.15.0/firebase-auth.js";
+        import { getDatabase, ref, onValue, get, push, set } from "https://www.gstatic.com/firebasejs/9.15.0/firebase-database.js";
+
+        // --- PASTE YOUR FIREBASE CONFIGURATION OBJECT HERE ---
+        const firebaseConfig = {
+  apiKey: "AIzaSyB1dYsKx8e66dSjiS5cQl_e0Z9SAHRquTQ",
+  authDomain: "bharat-social-media.firebaseapp.com",
+  databaseURL: "https://bharat-social-media-default-rtdb.firebaseio.com",
+  projectId: "bharat-social-media",
+  storageBucket: "bharat-social-media.firebasestorage.app",
+  messagingSenderId: "485650481062",
+  appId: "1:485650481062:web:b464e444bb618e9e795967"
+};
+        // ---------------------------------------------------------
+
+        // Initialize Firebase
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+        const database = getDatabase(app);
+
+        // --- DOM ELEMENT REFERENCES ---
+        const pages = document.querySelectorAll('.page');
+        const viewSiteBtn = document.getElementById('view-site-btn');
+        const backToListBtn = document.getElementById('back-to-list-btn');
+        const movieListGrid = document.getElementById('movie-list-grid');
+        const listLoader = document.getElementById('list-loader');
+        const detailLoader = document.getElementById('detail-loader');
+        const noMoviesMsg = document.getElementById('no-movies-msg');
+        const movieDetailPageContent = document.getElementById('movie-detail-page-content');
+        const loginForm = document.getElementById('login-form');
+        const logoutBtn = document.getElementById('logout-btn');
+        const addMovieForm = document.getElementById('add-movie-form');
+        const addLinkBtn = document.getElementById('add-link-btn');
+        const linksContainer = document.getElementById('links-container');
+        
+        let downloadLinks = {};
+
+        // --- PAGE ROUTING LOGIC ---
+        function showPage(pageId) {
+            pages.forEach(page => {
+                page.classList.toggle('hidden', page.id !== pageId);
+            });
+            window.scrollTo(0, 0);
+        }
+
+        function handleRouteChange() {
+            const hash = window.location.hash;
+            if (hash.startsWith('#movie=')) {
+                const movieId = hash.substring(7);
+                loadMovieDetails(movieId);
+            } else if (hash === '#admin') {
+                // Handled by onAuthStateChanged
+            } else if (hash === '#list') {
+                showPage('movie-list-page');
+            } else {
+                showPage('landing-page');
+            }
+        }
+        
+        // Initial route check
+        window.addEventListener('hashchange', handleRouteChange);
+        window.addEventListener('load', () => {
+             // Admin auth check is handled by its own listener
+             handleRouteChange();
+             // Pre-load movies in the background
+             loadMovies();
+        });
+
+        // --- EVENT LISTENERS ---
+        viewSiteBtn.addEventListener('click', () => {
+            window.location.hash = '#list';
+        });
+
+        backToListBtn.addEventListener('click', () => {
+            window.location.hash = '#list';
+        });
+
+        document.querySelector('header a').addEventListener('click', (e) => {
+            e.preventDefault();
+            window.location.hash = '';
+        });
+
+        // --- MOVIE LIST LOGIC ---
+        function loadMovies() {
+            const moviesRef = ref(database, 'movies/');
+            onValue(moviesRef, (snapshot) => {
+                listLoader.classList.add('hidden');
+                const data = snapshot.val();
+                
+                if (data) {
+                    noMoviesMsg.classList.add('hidden');
+                    movieListGrid.innerHTML = '';
+                    Object.entries(data).forEach(([key, movie]) => {
+                        const movieCard = document.createElement('div');
+                        movieCard.className = 'movie-card';
+                        movieCard.innerHTML = `<img src="${movie.posterUrl}" alt="${movie.title}"><h3 class="movie-card-title">${movie.title}</h3>`;
+                        movieCard.addEventListener('click', () => {
+                            window.location.hash = `#movie=${key}`;
+                        });
+                        movieListGrid.appendChild(movieCard);
+                    });
+                } else {
+                    noMoviesMsg.classList.remove('hidden');
+                    movieListGrid.innerHTML = '';
+                }
+            });
+        }
+        
+        // --- MOVIE DETAIL LOGIC ---
+        async function loadMovieDetails(movieId) {
+            showPage('movie-detail-page');
+            detailLoader.classList.remove('hidden');
+            movieDetailPageContent.classList.add('hidden');
+
+            const movieRef = ref(database, 'movies/' + movieId);
+            try {
+                const snapshot = await get(movieRef);
+                detailLoader.classList.add('hidden');
+                movieDetailPageContent.classList.remove('hidden');
+                
+                if (snapshot.exists()) {
+                    const movie = snapshot.val();
+                    document.title = movie.title;
+
+                    let downloadLinksHTML = '';
+                    if (movie.downloadLinks) {
+                        Object.entries(movie.downloadLinks).forEach(([quality, url]) => {
+                            downloadLinksHTML += `<a href="${url}" target="_blank" class="btn">Download ${quality}</a>`;
+                        });
+                    } else {
+                        downloadLinksHTML = '<p>No download links available.</p>';
+                    }
+
+                    movieDetailPageContent.innerHTML = `
+                        <img src="${movie.posterUrl}" alt="${movie.title}">
+                        <div class="movie-info">
+                            <h1>${movie.title}</h1>
+                            <div class="meta-info">
+                                <span class="year">${movie.year}</span>
+                                <span class="genre">${movie.genre}</span>
+                                <span class="rating">⭐ ${movie.rating}</span>
+                            </div>
+                            <p class="description">${movie.description}</p>
+                            <div class="download-links">
+                                <h3>Download Links (ShrinkMe)</h3>
+                                <div>${downloadLinksHTML}</div>
+                            </div>
+                        </div>
+                    `;
+                } else {
+                    movieDetailPageContent.innerHTML = `<p style="text-align: center;">Movie not found.</p>`;
+                }
+            } catch (error) {
+                console.error(error);
+                detailLoader.classList.add('hidden');
+                movieDetailPageContent.innerHTML = `<p style="text-align: center;">Error loading movie data.</p>`;
+            }
+        }
+        
+        // --- ADMIN AUTH & DASHBOARD LOGIC ---
+        onAuthStateChanged(auth, user => {
+            if (window.location.hash === '#admin') {
+                if (user) {
+                    showPage('admin-dashboard-page');
+                } else {
+                    showPage('admin-login-page');
+                }
+            }
+        });
+
+        loginForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const email = loginForm.email.value;
+            const password = loginForm.password.value;
+            const loginError = document.getElementById('login-error');
+            signInWithEmailAndPassword(auth, email, password)
+                .catch(err => { loginError.textContent = err.message; });
+        });
+
+        logoutBtn.addEventListener('click', () => {
+            signOut(auth).then(() => {
+                window.location.hash = '#admin';
+            });
+        });
+
+        addLinkBtn.addEventListener('click', () => {
+            const quality = document.getElementById('link-quality').value.trim();
+            const url = document.getElementById('link-url').value.trim();
+            if (quality && url) {
+                downloadLinks[quality] = url;
+                renderLinks();
+                document.getElementById('link-quality').value = '';
+                document.getElementById('link-url').value = '';
+            }
+        });
+        
+        function renderLinks() {
+            linksContainer.innerHTML = '<h4>Added Links:</h4>';
+            Object.entries(downloadLinks).forEach(([quality, url]) => {
+                linksContainer.innerHTML += `<p><strong>${quality}:</strong> ${url}</p>`;
+            });
+        }
+        
+        addMovieForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const movieData = {
+                title: addMovieForm.title.value,
+                description: addMovieForm.description.value,
+                posterUrl: addMovieForm.posterUrl.value,
+                genre: addMovieForm.genre.value,
+                year: addMovieForm.year.value,
+                rating: addMovieForm.rating.value,
+                downloadLinks: downloadLinks
+            };
+            
+            const moviesRef = ref(database, 'movies');
+            const newMovieRef = push(moviesRef);
+            
+            set(newMovieRef, movieData).then(() => {
+                const successMsg = document.getElementById('submit-success');
+                successMsg.textContent = 'Movie added successfully!';
+                addMovieForm.reset();
+                linksContainer.innerHTML = '';
+                downloadLinks = {};
+                setTimeout(() => successMsg.textContent = '', 3000);
+            }).catch(err => {
+                console.error(err);
+                alert('Error adding movie.');
+            });
+        });
+    </script>
+</body>
+</html>
